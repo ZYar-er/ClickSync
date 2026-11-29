@@ -332,6 +332,8 @@
    * 0x00b7  dongle    00  00  legacy   Y        -        -        Y         -      DeathAdder V3 Pro (Wireless)
    * 0x00c0  body      00  05  legacy   Y        -        Y        Y         Y      Viper V3 Pro (Wired)
    * 0x00c1  dongle    00  05  v2       Y        Y        Y        Y         Y      Viper V3 Pro (Wireless)
+   * 0x00de  body      00  05  legacy   Y        -        Y        Y         Y      Viper V3 Pro SE (Wired)
+   * 0x00df  dongle    00  05  legacy   Y        -        Y        Y         Y      Viper V3 Pro SE (Wireless)
    * 0x00c2  body      00  00  legacy   Y        -        -        Y         -      DeathAdder V3 Pro (Wired Alt)
    * 0x00c3  dongle    00  00  legacy   Y        -        -        Y         -      DeathAdder V3 Pro (Wireless Alt)
    * 0x00c4  body      00  00  legacy   Y        -        -        Y         -      DeathAdder V3 HyperSpeed (Wired)
