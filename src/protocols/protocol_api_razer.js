@@ -1499,6 +1499,20 @@
         });
       },
 
+      getProximitySensorState(
+        tx,
+        classId = OFFICIAL_PROXIMITY_CLASS_ID,
+        sensorId = OFFICIAL_PROXIMITY_SENSOR_ID
+      ) {
+        return ProtocolCodec.encodeRazerReport({
+          transactionId: tx,
+          commandClass: 0x0b,
+          commandId: 0x83,
+          dataSize: 0x03,
+          arguments: [clampU8(classId), clampU8(sensorId)],
+        });
+      },
+
       getProximitySensorConfiguration(
         tx,
         classId = OFFICIAL_PROXIMITY_CLASS_ID,
@@ -4591,6 +4605,11 @@
               liftRes.arguments[3]
             );
           }
+        } else {
+          console.debug("[Razer] proximity lift setting read failed", {
+            pid: hexU8(pid),
+            raw: liftRes?.raw ? [...liftRes.raw].map((b) => hexU8(b)).join(" ") : null,
+          });
         }
 
         const distRes = await this._safeQuery(
