@@ -941,11 +941,14 @@
               case REPORT_STATUS.SUCCESSFUL:
                 return response;
               case REPORT_STATUS.BUSY:
-                throw new ProtocolError("Razer device returned BUSY", "DEVICE_BUSY", {
-                  reportId,
-                  response,
-                  attempts: attempt + 1,
-                });
+                // Wireless devices waking from sleep/battery saving often answer
+                // the first command with BUSY and no valid payload. Retry within
+                // the retry budget instead of returning the empty response.
+                if (attempt < retryBudget) {
+                  if (RAZER_RETRY_BACKOFF_MS > 0) await sleep(RAZER_RETRY_BACKOFF_MS);
+                  continue;
+                }
+                return response;
               case REPORT_STATUS.NEW_COMMAND:
                 throw new ProtocolError("Razer device returned NEW_COMMAND", "DEVICE_COMMAND_NEW_COMMAND", {
                   reportId,
