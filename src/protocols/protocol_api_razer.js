@@ -542,8 +542,8 @@
       battery: !!matrixRow?.battery,
       charging: !!matrixRow?.battery,
       idle: !!matrixRow?.battery,
-      lowBatteryThreshold: !!matrixRow?.battery,
-      lowPowerThresholdPercent: !!matrixRow?.battery,
+      lowBatteryThreshold: matrixRow?.lowBatteryThreshold ?? !!matrixRow?.battery,
+      lowPowerThresholdPercent: matrixRow?.lowBatteryThreshold ?? !!matrixRow?.battery,
       hyperpollingIndicatorMode: !!matrixRow?.hyperpollingIndicatorMode,
       dynamicSensitivity: !!matrixRow?.dynamicSensitivity,
       smartTracking: !!matrixRow?.smartTracking,
@@ -2047,7 +2047,8 @@
       plan({ pid, caps, nextState }) {
         requireCapability(caps, "lowPowerThresholdPercent", "lowPowerThresholdPercent", pid);
         const tx = txForField(pid, "lowPowerThresholdPercent");
-        return [{ packet: ProtocolCodec.commands.setLowBatteryThreshold(tx, nextState.chargeLowThreshold) }];
+        const rawThreshold = TRANSFORMERS.lowPowerPercentToRaw(nextState.lowPowerThresholdPercent);
+        return [{ packet: ProtocolCodec.commands.setLowBatteryThreshold(tx, rawThreshold) }];
       },
     },
 
